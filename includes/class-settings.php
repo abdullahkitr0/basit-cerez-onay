@@ -492,10 +492,10 @@ class Settings {
 			case 'pages':
 				wp_dropdown_pages(
 					array(
-						'name'             => $name,
-						'id'               => $id,
+						'name'             => esc_attr( $name ),
+						'id'               => esc_attr( $id ),
 						'selected'         => (int) $value,
-						'show_option_none' => __( '— Seçilmedi —', 'basit-cerez-onay' ),
+						'show_option_none' => esc_html__( '— Seçilmedi —', 'basit-cerez-onay' ),
 						'option_none_value' => 0,
 						'class'            => 'regular-text',
 					)

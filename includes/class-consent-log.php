@@ -99,7 +99,7 @@ class Consent_Log {
 			)
 		);
 
-		$inserted = $wpdb->insert(
+		$inserted = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom consent log table.
 			self::table_name(),
 			array(
 				'consent_id'     => substr( sanitize_text_field( (string) $data['consent_id'] ), 0, 36 ),
@@ -171,14 +171,13 @@ class Consent_Log {
 			$params[] = max( 0, ( (int) $args['page'] - 1 ) * (int) $args['per_page'] );
 		}
 
-		$sql = "SELECT * FROM {$table}{$where} ORDER BY {$orderby} {$order}"; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Tablo/sıra adları sabit listeden gelir.
-		$sql .= $limit;
+		$sql = "SELECT * FROM {$table}{$where} ORDER BY {$orderby} {$order}{$limit}"; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Tablo/sıra adları sabit listeden gelir.
 
 		if ( $params ) {
 			$sql = $wpdb->prepare( $sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Parametreler yukarıda hazırlandı.
 		}
 
-		return $wpdb->get_results( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery
+		return $wpdb->get_results( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Özel tablo; sorgu yukarıda prepare edildi.
 	}
 
 	/**
@@ -211,7 +210,7 @@ class Consent_Log {
 			$sql = $wpdb->prepare( $sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		}
 
-		return (int) $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery
+		return (int) $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Özel tablo; sorgu yukarıda prepare edildi.
 	}
 
 	/**
@@ -230,7 +229,7 @@ class Consent_Log {
 		$threshold = gmdate( 'Y-m-d H:i:s', strtotime( '-' . $months . ' months', time() ) );
 		$table     = self::table_name();
 
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE created_at < %s", $threshold ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE created_at < %s", $threshold ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	}
 
 	/**

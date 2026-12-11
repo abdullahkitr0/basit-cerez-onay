@@ -59,7 +59,7 @@ class Activator {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'bco_cleanup_logs' );
 		}
 
-		update_option( 'bco_db_version', BCO_VERSION );
+		update_option( 'bco_db_version', BASIT_CEREZ_ONAY_VERSION );
 	}
 
 	/**

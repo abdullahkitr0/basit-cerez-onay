@@ -99,9 +99,9 @@ final class Plugin {
 	 * @return void
 	 */
 	public function maybe_upgrade() {
-		if ( get_option( 'bco_db_version' ) !== BCO_VERSION ) {
+		if ( get_option( 'bco_db_version' ) !== BASIT_CEREZ_ONAY_VERSION ) {
 			Consent_Log::create_table();
-			update_option( 'bco_db_version', BCO_VERSION );
+			update_option( 'bco_db_version', BASIT_CEREZ_ONAY_VERSION );
 		}
 	}
 
@@ -111,7 +111,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'basit-cerez-onay', false, dirname( BCO_BASENAME ) . '/languages' );
+		load_plugin_textdomain( 'basit-cerez-onay', false, dirname( BASIT_CEREZ_ONAY_BASENAME ) . '/languages' );
 	}
 
 	/**

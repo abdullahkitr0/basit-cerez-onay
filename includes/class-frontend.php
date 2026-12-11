@@ -78,9 +78,9 @@ class Frontend {
 			return;
 		}
 
-		wp_enqueue_style( 'bco-frontend', BCO_URL . 'assets/css/frontend.css', array(), BCO_VERSION );
+		wp_enqueue_style( 'bco-frontend', BASIT_CEREZ_ONAY_URL . 'assets/css/frontend.css', array(), BASIT_CEREZ_ONAY_VERSION );
 
-		wp_enqueue_script( 'bco-frontend', BCO_URL . 'assets/js/frontend.js', array(), BCO_VERSION, true );
+		wp_enqueue_script( 'bco-frontend', BASIT_CEREZ_ONAY_URL . 'assets/js/frontend.js', array(), BASIT_CEREZ_ONAY_VERSION, true );
 
 		wp_localize_script(
 			'bco-frontend',
@@ -180,7 +180,7 @@ class Frontend {
 				continue;
 			}
 
-			echo "\n<!-- Basit Çerez Onay: {$category} ({$position}) – onaya kadar engellendi -->\n";
+			echo "\n<!-- Basit Çerez Onay: " . esc_html( $category . ' (' . $position . ')' ) . " – onaya kadar engellendi -->\n";
 			echo $this->prepare_blocked_scripts( $raw, $category ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Kayıt sırasında wp_kses ile temizlendi.
 			echo "\n";
 		}

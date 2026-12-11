@@ -49,7 +49,7 @@ class Admin {
 		add_action( 'admin_init', array( 'BasitCerezOnay\Settings', 'register' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_action( 'admin_post_bco_export_csv', array( $this, 'export_csv' ) );
-		add_filter( 'plugin_action_links_' . BCO_BASENAME, array( $this, 'plugin_action_links' ) );
+		add_filter( 'plugin_action_links_' . BASIT_CEREZ_ONAY_BASENAME, array( $this, 'plugin_action_links' ) );
 	}
 
 	/**
@@ -97,8 +97,8 @@ class Admin {
 		}
 
 		wp_enqueue_style( 'wp-color-picker' );
-		wp_enqueue_style( 'bco-admin', BCO_URL . 'assets/css/admin.css', array( 'wp-color-picker' ), BCO_VERSION );
-		wp_enqueue_script( 'bco-admin', BCO_URL . 'assets/js/admin.js', array( 'jquery', 'wp-color-picker' ), BCO_VERSION, true );
+		wp_enqueue_style( 'bco-admin', BASIT_CEREZ_ONAY_URL . 'assets/css/admin.css', array( 'wp-color-picker' ), BASIT_CEREZ_ONAY_VERSION );
+		wp_enqueue_script( 'bco-admin', BASIT_CEREZ_ONAY_URL . 'assets/js/admin.js', array( 'jquery', 'wp-color-picker' ), BASIT_CEREZ_ONAY_VERSION, true );
 	}
 
 	/**
@@ -244,7 +244,7 @@ class Admin {
 			</div>
 
 			<?php
-			require_once BCO_PATH . 'includes/class-consent-list-table.php';
+			require_once BASIT_CEREZ_ONAY_PATH . 'includes/class-consent-list-table.php';
 
 			$table = new Consent_List_Table( $this->consent_log );
 			$table->prepare_items();
@@ -288,7 +288,7 @@ class Admin {
 		$output = fopen( 'php://output', 'w' );
 
 		// Excel'in Türkçe karakterleri doğru okuması için UTF-8 BOM.
-		fwrite( $output, "\xEF\xBB\xBF" );
+		echo "\xEF\xBB\xBF";
 		fputcsv( $output, array( 'ID', 'Tarih (UTC)', 'Onay Kimliği', 'Kategoriler', 'Politika Sürümü', 'Eylem', 'IP Hash', 'User Agent' ) );
 
 		foreach ( $rows as $row ) {
@@ -307,7 +307,6 @@ class Admin {
 			);
 		}
 
-		fclose( $output );
 		exit;
 	}
 }

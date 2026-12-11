@@ -9,68 +9,67 @@ License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Author URI: https://abdullahki.com
 
-
-KVKK ve GDPR için çerez onay banner'ı, çerez tercih paneli, kategori bazlı script engelleme ve onay kayıtları sunar.
+Cookie consent banner for GDPR and KVKK with a preference panel, category-based script blocking and consent logs.
 
 == Description ==
 
-Basit Çerez Onay, teknik bilgisi olmayan site sahiplerinin birkaç dakikada çerez onay akışı kurmasını sağlayan hafif bir eklentidir.
+Basit Çerez Onay ("Simple Cookie Consent") is a lightweight plugin that lets site owners without technical knowledge set up a cookie consent flow in a few minutes. The default interface texts are in Turkish and can be edited in the settings; an English translation is included.
 
-**Öne çıkan özellikler:**
+**Key features:**
 
-* Alt/üst bar veya ortada modal çerez onay banner'ı.
-* Dört kategorili tercih paneli: Zorunlu (kapatılamaz), Fonksiyonel, Analitik, Pazarlama.
-* "Tümünü Kabul Et", "Tümünü Reddet" ve "Tercihleri Yönet" butonları. Reddet butonu kabul butonu kadar belirgindir; hiçbir kutu önceden işaretli gelmez.
-* Sabit "Çerez Tercihlerini Değiştir" butonu ve `[cerez_tercih_butonu]` shortcode'u.
-* Onay first-party bir çerezde (bco_consent) JSON olarak 12 ay saklanır; isteğe bağlı localStorage yedeği.
-* Politika sürümü artırıldığında ziyaretçilerden otomatik olarak yeniden onay istenir.
-* Kategori bazlı script engelleme: scriptler önce `type="text/plain"` olarak basılır, onay gelince gerçek script'e dönüştürülür.
-* Google Consent Mode v2 desteği (ad_storage, analytics_storage, ad_user_data, ad_personalization).
-* Erişilebilirlik: klavye gezinmesi, focus trap, `role="dialog"`, `aria-modal`, ESC ile kapatma, görünür odak halkaları.
-* Cache eklentileriyle uyumlu: banner HTML'i herkese aynı basılır, görünürlük tarayıcıdaki onay çerezine göre anında belirlenir; onayı olan ziyaretçi banner'ı hiç görmez.
-* Onay kayıtları: özel veritabanı tablosu, tarih filtresi, CSV dışa aktarma ve otomatik temizlik.
-* Ham IP adresi saklanmaz; yalnızca tuzlanmış SHA-256 hash tutulur.
+* Cookie consent banner as a bottom bar, top bar or centered modal.
+* Preference panel with four categories: Necessary (cannot be disabled), Functional, Analytics and Marketing.
+* "Accept all", "Reject all" and "Manage preferences" buttons. The reject button is as prominent as the accept button, and no checkbox is pre-ticked.
+* Persistent "Change cookie preferences" button and the `[cerez_tercih_butonu]` shortcode.
+* Consent is stored as JSON in a first-party cookie (`bco_consent`) for 12 months, with an optional localStorage backup.
+* Visitors are asked for consent again automatically when the policy version is increased.
+* Category-based script blocking: scripts are first printed as `type="text/plain"` and converted to real scripts once consent is given.
+* Google Consent Mode v2 support (ad_storage, analytics_storage, ad_user_data, ad_personalization).
+* Accessibility: keyboard navigation, focus trap, `role="dialog"`, `aria-modal`, closing with ESC and visible focus rings.
+* Compatible with caching plugins: the banner HTML is the same for everyone, and its visibility is decided instantly from the consent cookie in the browser, so visitors who already consented never see the banner.
+* Consent logs: custom database table, date filter, CSV export and automatic cleanup.
+* Raw IP addresses are never stored; only a salted SHA-256 hash is kept.
 
-**Yasal sınır:** Bu eklenti KVKK/GDPR uyumluluğu **garantisi vermez**. Yalnızca çerez onayı toplamak, tercihleri uygulamak ve kayıt tutmak için teknik araç sunar. Sitenizin çerez envanterini, politikalarını ve kayıtlarını kendi hukuk danışmanınızla doğrulamanız gerekir.
+**Legal notice:** This plugin does **not** guarantee compliance with KVKK or GDPR. It only provides a technical tool to collect consent, apply preferences and keep records. You should verify your site's cookie inventory, policies and records with your own legal counsel.
 
 == Installation ==
 
-1. Eklenti klasörünü `wp-content/plugins/basit-cerez-onay` altına yükleyin veya zip dosyasını Eklentiler > Yeni Ekle ekranından yükleyin.
-2. Eklentiyi etkinleştirin. Etkinleştirmede varsayılan ayarlar ve onay kayıtları tablosu otomatik oluşturulur.
-3. **Ayarlar > Çerez Onay** sayfasından metinleri, renkleri ve kategori bazlı scriptleri girin.
-4. Çerez/gizlilik politikanızı bir sayfa olarak yayınlayıp Genel sekmesinden seçin.
-5. İsterseniz `[cerez_tercih_butonu]` shortcode'unu footer veya bir sayfaya ekleyerek panelin her yerden açılmasını sağlayın.
+1. Upload the plugin folder to `wp-content/plugins/basit-cerez-onay`, or upload the zip file via Plugins > Add New.
+2. Activate the plugin. Default settings and the consent log table are created automatically on activation.
+3. Go to **Settings > Çerez Onay** to enter texts, colors and category-based scripts.
+4. Publish your cookie/privacy policy as a page and select it on the General tab.
+5. Optionally add the `[cerez_tercih_butonu]` shortcode to your footer or a page so the preference panel can be opened from anywhere.
 
 == Frequently Asked Questions ==
 
-= Eklenti KVKK/GDPR uyumluluğu garanti eder mi? =
+= Does the plugin guarantee KVKK/GDPR compliance? =
 
-Hayır. Eklenti yalnızca teknik araç sunar (onay toplama, tercih yönetimi, script engelleme, kayıt). Hukuki uyumluluk; çerez envanterinize, politika metinlerinize ve süreçlerinize bağlıdır.
+No. The plugin only provides technical tools (consent collection, preference management, script blocking, logging). Legal compliance depends on your cookie inventory, policy texts and processes.
 
-= Onay kayıtlarında IP adresim saklanıyor mu? =
+= Is my IP address stored in the consent logs? =
 
-Ham IP adresi saklanmaz. IP adresi, sitenin tuzuyla SHA-256 hash'lenerek saklanır. Kayıtlar Ayarlar > Çerez Onay > Kayıtlar sekmesindeki saklama süresi sonunda günlük cron göreviyle silinir.
+No raw IP address is stored. The IP address is hashed with SHA-256 using the site's salt. Logs are deleted by a daily cron job once the retention period set on the Settings > Çerez Onay > Logs tab has passed.
 
-= Sayfa önbelleği kullanıyorum, çalışır mı? =
+= I use page caching. Will it work? =
 
-Evet. Banner HTML'i tüm ziyaretçiler için aynı basılır; görünürlük ve script çalıştırma tarayıcıdaki onay çerezine göre yapılır. Not: Önbelleğe alınmış bir sayfadaki REST nonce süresi dolduğunda yeni onay kaydı sunucuya ulaşamayabilir; kullanıcı deneyimi ve çerez saklama bundan etkilenmez.
+Yes. The banner HTML is the same for all visitors; visibility and script execution are decided by the consent cookie in the browser. Note: when the REST nonce on a cached page expires, a new consent record may fail to reach the server; the visitor experience and cookie storage are not affected.
 
-= Google Analytics / Ads kodunu nereye ekleyeceğim? =
+= Where do I add my Google Analytics / Ads code? =
 
-Ayarlar > Çerez Onay > Scriptler sekmesindeki ilgili kategori alanına (örn. Analitik – head) script etiketleriyle birlikte yapıştırın. Consent Mode v2 açıksa gtag sinyalleri varsayılan olarak "denied" gönderilir ve onaya göre güncellenir.
+Paste it, including the script tags, into the matching category field (for example Analytics – head) on the Settings > Çerez Onay > Scripts tab. When Consent Mode v2 is enabled, gtag signals are sent as "denied" by default and updated according to the visitor's choice.
 
-= Reddet butonu kabul butonundan daha az belirgin mi? =
+= Is the reject button less prominent than the accept button? =
 
-Hayır. İki buton aynı boyut ve yazı ağırlığındadır; reddet butonu ikincil renkle ama eşit belirginlikte gösterilir. Hiçbir kutu önceden işaretli gelmez.
+No. Both buttons have the same size and font weight; the reject button uses a secondary color but is equally prominent. No checkbox is pre-ticked.
 
 == Screenshots ==
 
-1. Çerez onay banner'ı (alt bar).
-2. Dört kategorili tercih paneli.
-3. Yönetim paneli – sekmeli ayar sayfası.
-4. Onay kayıtları listesi.
+1. Cookie consent banner (bottom bar).
+2. Preference panel with four categories.
+3. Admin area – tabbed settings page.
+4. Consent log list.
 
 == Changelog ==
 
 = 1.0.0 =
-* İlk sürüm: banner, tercih paneli, script engelleme, Consent Mode v2, onay kayıtları, CSV dışa aktarma ve otomatik temizlik.
+* Initial release: banner, preference panel, script blocking, Consent Mode v2, consent logs, CSV export and automatic cleanup.
