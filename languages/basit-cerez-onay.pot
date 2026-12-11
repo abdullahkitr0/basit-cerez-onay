@@ -1,0 +1,508 @@
+# Copyright (C) 2026 Basit Çerez Onay
+# This file is distributed under the GPL-2.0-or-later license.
+msgid ""
+msgstr ""
+"Project-Id-Version: Basit Çerez Onay 1.0.0\n"
+"Report-Msgid-Bugs-To: https://example.com/support\n"
+"POT-Creation-Date: 2026-12-11 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: basit-cerez-onay\n"
+
+#: includes/class-settings.php:498
+msgid "— Seçilmedi —"
+msgstr ""
+
+#: includes/class-settings.php:223
+msgid "\"Tercihleri yönet\" butonu"
+msgstr ""
+
+#: includes/class-settings.php:213
+msgid "\"Tümünü kabul et\" butonu"
+msgstr ""
+
+#: includes/class-settings.php:218
+msgid "\"Tümünü reddet\" butonu"
+msgstr ""
+
+#: includes/class-settings.php:326
+msgid "0 ile 40 arasında bir değer girin."
+msgstr ""
+
+#: includes/class-settings.php:182
+msgid "ad_storage, ad_user_data, ad_personalization ve analytics_storage sinyalleri yönetilir."
+msgstr ""
+
+#: includes/class-settings.php:140
+msgid "Alt"
+msgstr ""
+
+#: includes/class-consent-list-table.php:176 includes/class-settings.php:65
+msgid "Analitik"
+msgstr ""
+
+#: includes/class-settings.php:352
+msgid "Analitik – body"
+msgstr ""
+
+#: includes/class-settings.php:346
+msgid "Analitik – head"
+msgstr ""
+
+#: includes/class-settings.php:285
+msgid "Analitik kategori açıklaması"
+msgstr ""
+
+#: includes/class-settings.php:280
+msgid "Analitik kategori başlığı"
+msgstr ""
+
+#: includes/class-settings.php:302
+msgid "Arka plan rengi"
+msgstr ""
+
+#: includes/class-admin.php:80
+msgid "Ayarlar"
+msgstr ""
+
+#: includes/class-admin.php:197 includes/class-admin.php:218
+msgid "Ayarları Kaydet"
+msgstr ""
+
+#: includes/class-settings.php:208
+msgid "Banner açıklaması"
+msgstr ""
+
+#: includes/class-settings.php:157
+msgid "Banner açıklamasının sonuna bu sayfaya bağlantı eklenir."
+msgstr ""
+
+#: includes/class-settings.php:202
+msgid "Banner başlığı"
+msgstr ""
+
+#: includes/class-settings.php:138
+msgid "Banner konumu"
+msgstr ""
+
+#: includes/class-settings.php:128
+msgid "Banner tipi"
+msgstr ""
+
+#: includes/class-settings.php:130
+msgid "Bar (kenara yapışık)"
+msgstr ""
+
+#: includes/class-settings.php:133
+msgid "Bar tipi ekranın kenarına yapışır; modal tipi ekranın ortasında karartılmış zeminle görünür."
+msgstr ""
+
+#: includes/class-settings.php:145
+msgid "Bar tipinde geçerlidir. Modal tipi her zaman ortada açılır."
+msgstr ""
+
+#: includes/class-admin.php:227
+msgid "Başlangıç tarihi"
+msgstr ""
+
+#: includes/class-settings.php:313
+msgid "Birincil buton rengi"
+msgstr ""
+
+#: includes/class-admin.php:229
+msgid "Bitiş tarihi"
+msgstr ""
+
+#: includes/class-settings.php:151
+msgid "Bu değeri değiştirdiğinizde tüm ziyaretçilerden yeniden onay istenir. Örn: 1.0, 2.0."
+msgstr ""
+
+#: includes/class-admin.php:152
+msgid "Bu eklenti KVKK/GDPR uyumluluğu garantisi vermez; yalnızca çerez onayı toplamak için teknik araç sunar. Sitenizin çerez envanterini, politikalarını ve kayıtlarını kendi hukuk danışmanınızla doğrulamanız gerekir."
+msgstr ""
+
+#: includes/class-plugin.php:138
+msgid "Bu eklenti, çerez tercihlerinizi hatırlamak için tarayıcınızda first-party bir çerez (bco_consent) saklar. Onay verdiğinizde, tercih ettiğiniz kategoriler ve politika sürümü sitenin veritabanına kaydedilir. Kayıtlarda ham IP adresi tutulmaz; IP adresi tuzlanmış SHA-256 hash olarak saklanır ve kayıtlar yöneticinin belirlediği saklama süresi sonunda otomatik olarak silinir."
+msgstr ""
+
+#: includes/class-admin.php:264
+msgid "Bu işlem için yetkiniz yok."
+msgstr ""
+
+#: includes/class-settings.php:374
+msgid "Bu süreden eski onay kayıtları günlük cron göreviyle silinir."
+msgstr ""
+
+#: includes/class-admin.php:242
+msgid "CSV olarak indir"
+msgstr ""
+
+#: includes/class-settings.php:156
+msgid "Çerez / gizlilik politikası sayfası"
+msgstr ""
+
+#: includes/class-settings.php:188
+msgid "Çerez engellendiğinde tercihi localStorage üzerinden geri yükle."
+msgstr ""
+
+#: includes/class-admin.php:63
+msgid "Çerez Onay"
+msgstr ""
+
+#: includes/class-admin.php:62 includes/class-admin.php:145
+msgid "Çerez Onay Ayarları"
+msgstr ""
+
+#: includes/class-frontend.php:246
+msgid "Çerez onayı"
+msgstr ""
+
+#: includes/class-settings.php:43
+msgid "Çerez Politikası"
+msgstr ""
+
+#: includes/class-settings.php:59
+msgid "Çerez Tercihleri"
+msgstr ""
+
+#: includes/class-settings.php:58
+msgid "Çerez Tercihlerini Değiştir"
+msgstr ""
+
+#: includes/class-settings.php:50
+msgid "Çerezleri kullanıyoruz"
+msgstr ""
+
+#: includes/class-rest.php:94
+msgid "Çok fazla istek gönderildi. Lütfen biraz sonra tekrar deneyin."
+msgstr ""
+
+#: includes/class-settings.php:64
+msgid "Dil, tema gibi tercihlerinizi hatırlayarak deneyimi iyileştirir."
+msgstr ""
+
+#: includes/class-settings.php:194
+msgid "Eklenti kaldırıldığında ayarları ve onay kayıtları tablosunu sil."
+msgstr ""
+
+#: includes/class-consent-list-table.php:53
+msgid "Eylem"
+msgstr ""
+
+#: includes/class-admin.php:231
+msgid "Filtrele"
+msgstr ""
+
+#: includes/class-admin.php:233
+msgid "Filtreyi temizle"
+msgstr ""
+
+#: includes/class-consent-list-table.php:175 includes/class-settings.php:63
+msgid "Fonksiyonel"
+msgstr ""
+
+#: includes/class-settings.php:340
+msgid "Fonksiyonel – body"
+msgstr ""
+
+#: includes/class-settings.php:334
+msgid "Fonksiyonel – head"
+msgstr ""
+
+#: includes/class-settings.php:275
+msgid "Fonksiyonel kategori açıklaması"
+msgstr ""
+
+#: includes/class-settings.php:270
+msgid "Fonksiyonel kategori başlığı"
+msgstr ""
+
+#: includes/class-admin.php:111
+msgid "Genel"
+msgstr ""
+
+#: includes/class-consent-list-table.php:152
+msgid "Geri çekme"
+msgstr ""
+
+#: includes/class-settings.php:173
+msgid "Gizli"
+msgstr ""
+
+#: includes/class-settings.php:180
+msgid "Google Consent Mode v2"
+msgstr ""
+
+#: includes/class-admin.php:187
+msgid "Google Consent Mode v2 açıksa gtag sinyalleri varsayılan olarak \"denied\" gönderilir ve onaya göre güncellenir. Google Analytics/Ads kodunu yine bu alana eklemelisiniz."
+msgstr ""
+
+#: includes/class-admin.php:113
+msgid "Görünüm"
+msgstr ""
+
+#: includes/class-settings.php:181
+msgid "gtag için varsayılan \"denied\" sinyallerini bas ve onaya göre güncelle."
+msgstr ""
+
+#: includes/class-rest.php:86
+msgid "Güvenlik doğrulaması başarısız oldu. Sayfayı yenileyip tekrar deneyin."
+msgstr ""
+
+#: includes/class-settings.php:60
+msgid "Hangi çerez kategorilerine izin vereceğinizi seçin. Zorunlu çerezler kapatılamaz."
+msgstr ""
+
+#: includes/class-consent-list-table.php:128
+msgid "Henüz onay kaydı yok."
+msgstr ""
+
+#: includes/class-consent-list-table.php:57
+msgid "IP Hash"
+msgstr ""
+
+#: includes/class-settings.php:318
+msgid "İkincil buton rengi"
+msgstr ""
+
+#: includes/class-settings.php:193
+msgid "Kaldırırken verileri sil"
+msgstr ""
+
+#: includes/class-settings.php:195
+msgid "Kapalıysa eklenti kaldırıldığında veriler korunur."
+msgstr ""
+
+#: includes/class-settings.php:56
+msgid "Kapat"
+msgstr ""
+
+#: includes/class-consent-list-table.php:54
+msgid "Kategoriler"
+msgstr ""
+
+#: includes/class-admin.php:115
+msgid "Kayıtlar"
+msgstr ""
+
+#: includes/class-settings.php:325
+msgid "Köşe yuvarlaklığı (px)"
+msgstr ""
+
+#: includes/class-settings.php:187
+msgid "localStorage yedeği"
+msgstr ""
+
+#: includes/class-settings.php:307
+msgid "Metin rengi"
+msgstr ""
+
+#: includes/class-admin.php:112
+msgid "Metinler"
+msgstr ""
+
+#: includes/class-settings.php:308
+msgid "Okunabilirlik için arka planla yeterli kontrast seçin (WCAG AA önerilir)."
+msgstr ""
+
+#: includes/class-consent-list-table.php:56
+msgid "Onay Kimliği"
+msgstr ""
+
+#: includes/class-settings.php:175
+msgid "Onay verildikten sonra paneli yeniden açan sabit buton. \"Gizli\" seçilirse yalnızca shortcode kullanılabilir."
+msgstr ""
+
+#: includes/class-settings.php:57
+msgid "Onayı Geri Çek"
+msgstr ""
+
+#: includes/class-settings.php:238
+msgid "Onayı geri çek butonu"
+msgstr ""
+
+#: includes/class-frontend.php:103
+msgid "Onayınız geri çekildi. İlgili çerezler temizlendi."
+msgstr ""
+
+#: includes/class-settings.php:131
+msgid "Ortada modal"
+msgstr ""
+
+#: includes/class-consent-list-table.php:151
+msgid "Özel seçim"
+msgstr ""
+
+#: includes/class-settings.php:255
+msgid "Panel açıklaması"
+msgstr ""
+
+#: includes/class-settings.php:249
+msgid "Panel başlığı"
+msgstr ""
+
+#: includes/class-settings.php:233
+msgid "Panel kapat butonu"
+msgstr ""
+
+#: includes/class-settings.php:228
+msgid "Panel kaydet butonu"
+msgstr ""
+
+#: includes/class-consent-list-table.php:177 includes/class-settings.php:67
+msgid "Pazarlama"
+msgstr ""
+
+#: includes/class-settings.php:364
+msgid "Pazarlama – body"
+msgstr ""
+
+#: includes/class-settings.php:358
+msgid "Pazarlama – head"
+msgstr ""
+
+#: includes/class-settings.php:295
+msgid "Pazarlama kategori açıklaması"
+msgstr ""
+
+#: includes/class-settings.php:290
+msgid "Pazarlama kategori başlığı"
+msgstr ""
+
+#: includes/class-settings.php:162
+msgid "Politika bağlantı metni"
+msgstr ""
+
+#: includes/class-settings.php:150
+msgid "Politika sürümü"
+msgstr ""
+
+#: includes/class-consent-list-table.php:55
+msgid "Politika Sürümü"
+msgstr ""
+
+#: includes/class-settings.php:244
+msgid "Sabit buton metni"
+msgstr ""
+
+#: includes/class-settings.php:167
+msgid "Sabit tercih butonu konumu"
+msgstr ""
+
+#: includes/class-settings.php:143
+msgid "Sağ"
+msgstr ""
+
+#: includes/class-settings.php:170
+msgid "Sağ alt"
+msgstr ""
+
+#: includes/class-settings.php:172
+msgid "Sağ üst"
+msgstr ""
+
+#: includes/class-settings.php:373
+msgid "Saklama süresi (ay)"
+msgstr ""
+
+#: includes/class-admin.php:114
+msgid "Scriptler"
+msgstr ""
+
+#: includes/class-admin.php:186
+msgid "Scriptleri olduğu gibi (script etiketleriyle birlikte) yapıştırın. Eklenti bunları önce type=\"text/plain\" olarak basar; ziyaretçi ilgili kategoriye onay verdiğinde gerçek script olarak çalıştırır. Onay verilmeden hiçbir script yüklenmez."
+msgstr ""
+
+#: includes/class-settings.php:51
+msgid "Sitenin çalışması için zorunlu çerezler kullanılır. Diğer çerezlere izin verip vermemeyi siz seçersiniz. Ayrıntılar için çerez politikamızı inceleyebilirsiniz."
+msgstr ""
+
+#: includes/class-settings.php:62
+msgid "Sitenin temel işlevleri ve güvenliği için gereklidir; kapatılamaz."
+msgstr ""
+
+#: includes/class-settings.php:68
+msgid "Size daha alakalı içerik ve reklam göstermek için kullanılır."
+msgstr ""
+
+#: includes/class-settings.php:142
+msgid "Sol"
+msgstr ""
+
+#: includes/class-settings.php:169
+msgid "Sol alt"
+msgstr ""
+
+#: includes/class-settings.php:171
+msgid "Sol üst"
+msgstr ""
+
+#: includes/class-consent-list-table.php:58
+msgid "Tarayıcı"
+msgstr ""
+
+#: includes/class-consent-list-table.php:52
+msgid "Tarih (UTC)"
+msgstr ""
+
+#: includes/class-settings.php:55
+msgid "Tercihleri Kaydet"
+msgstr ""
+
+#: includes/class-settings.php:239
+msgid "Tercihleri sıfırlar, ilgili çerezleri siler ve banner'ı tekrar gösterir."
+msgstr ""
+
+#: includes/class-settings.php:54
+msgid "Tercihleri Yönet"
+msgstr ""
+
+#: includes/class-frontend.php:102
+msgid "Tercihleriniz kaydedildi."
+msgstr ""
+
+#: includes/class-consent-list-table.php:149
+msgid "Tümünü kabul"
+msgstr ""
+
+#: includes/class-settings.php:52
+msgid "Tümünü Kabul Et"
+msgstr ""
+
+#: includes/class-consent-list-table.php:150
+msgid "Tümünü reddet"
+msgstr ""
+
+#: includes/class-settings.php:53
+msgid "Tümünü Reddet"
+msgstr ""
+
+#: includes/class-settings.php:141
+msgid "Üst"
+msgstr ""
+
+#: includes/class-admin.php:151
+msgid "Yasal uyarı:"
+msgstr ""
+
+#: includes/class-settings.php:66
+msgid "Ziyaretleri anonim olarak ölçmemize ve siteyi geliştirmemize yardımcı olur."
+msgstr ""
+
+#: includes/class-consent-list-table.php:174 includes/class-settings.php:61
+msgid "Zorunlu"
+msgstr ""
+
+#: includes/class-settings.php:265
+msgid "Zorunlu kategori açıklaması"
+msgstr ""
+
+#: includes/class-settings.php:260
+msgid "Zorunlu kategori başlığı"
+msgstr ""

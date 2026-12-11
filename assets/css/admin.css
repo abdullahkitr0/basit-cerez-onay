@@ -1,0 +1,76 @@
+/**
+ * Basit Çerez Onay – yönetim paneli stilleri.
+ */
+
+.bco-admin .nav-tab-wrapper {
+	margin-bottom: 16px;
+}
+
+.bco-admin__disclaimer {
+	border-left-color: #dba617;
+	max-width: 1000px;
+}
+
+.bco-admin__card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 8px 20px 16px;
+	max-width: 1000px;
+	margin-bottom: 16px;
+}
+
+.bco-admin__card .form-table th {
+	width: 240px;
+}
+
+.bco-admin__help p {
+	margin: 8px 0;
+}
+
+.bco-admin .bco-field-desc {
+	color: #646970;
+	font-size: 12px;
+	margin: 6px 0 0;
+}
+
+.bco-admin textarea.large-text.code {
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.bco-admin .bco-color-field {
+	max-width: 120px;
+}
+
+.bco-log-actions {
+	display: flex;
+	gap: 12px;
+	align-items: flex-end;
+	flex-wrap: wrap;
+	margin: 16px 0;
+}
+
+.bco-log-actions form {
+	display: flex;
+	gap: 8px;
+	align-items: flex-end;
+	flex-wrap: wrap;
+	margin: 0;
+}
+
+.bco-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.bco-badge--granted {
+	background: #d1fae5;
+	color: #065f46;
+}

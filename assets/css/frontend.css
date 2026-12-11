@@ -1,0 +1,423 @@
+/**
+ * Basit Çerez Onay – ön yüz stilleri.
+ * Renkler ve köşe yuvarlaklığı ayarlardan inline CSS değişkeni olarak gelir.
+ */
+
+.bco-root {
+	--bco-bg: #ffffff;
+	--bco-text: #1f2937;
+	--bco-primary: #1d4ed8;
+	--bco-secondary: #e5e7eb;
+	--bco-radius: 12px;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--bco-text);
+}
+
+.bco-root *,
+.bco-root *::before,
+.bco-root *::after {
+	box-sizing: border-box;
+}
+
+.bco-root button {
+	font-family: inherit;
+}
+
+.bco-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Banner */
+.bco-banner {
+	position: fixed;
+	z-index: 2147483000;
+	background: var(--bco-bg);
+	color: var(--bco-text);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+	padding: 16px;
+}
+
+.bco-banner--bar.bco-pos-bottom {
+	bottom: 0;
+	left: 0;
+	right: 0;
+}
+
+.bco-banner--bar.bco-pos-top {
+	top: 0;
+	left: 0;
+	right: 0;
+}
+
+.bco-banner--bar.bco-pos-left {
+	top: 0;
+	left: 0;
+	bottom: 0;
+	width: min(380px, 100%);
+	overflow: auto;
+}
+
+.bco-banner--bar.bco-pos-right {
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: min(380px, 100%);
+	overflow: auto;
+}
+
+.bco-banner--modal {
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: min(560px, calc(100% - 32px));
+	max-height: calc(100vh - 32px);
+	overflow: auto;
+	border-radius: var(--bco-radius);
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3), 0 0 0 100vmax rgba(15, 23, 42, 0.55);
+}
+
+.bco-banner__inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: center;
+	justify-content: space-between;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.bco-pos-left .bco-banner__inner,
+.bco-pos-right .bco-banner__inner {
+	flex-direction: column;
+	align-items: stretch;
+	max-width: none;
+}
+
+.bco-banner__text {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+.bco-banner__title {
+	margin: 0 0 4px;
+	font-size: 1.05em;
+	font-weight: 700;
+	color: var(--bco-text);
+}
+
+.bco-banner__desc {
+	margin: 0;
+	font-size: 0.95em;
+	color: var(--bco-text);
+}
+
+.bco-banner__desc a,
+.bco-policy-link {
+	color: var(--bco-primary);
+	text-decoration: underline;
+}
+
+.bco-banner__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	flex: 0 0 auto;
+}
+
+.bco-pos-left .bco-banner__actions,
+.bco-pos-right .bco-banner__actions {
+	flex-direction: column;
+}
+
+/* Butonlar */
+.bco-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 10px 18px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 0.95em;
+	line-height: 1.2;
+	text-decoration: none;
+	min-height: 42px;
+}
+
+.bco-btn--primary {
+	background: var(--bco-primary);
+	color: #ffffff;
+}
+
+.bco-btn--primary:hover {
+	filter: brightness(0.95);
+}
+
+.bco-btn--secondary {
+	background: var(--bco-secondary);
+	color: var(--bco-text);
+	border-color: rgba(0, 0, 0, 0.15);
+}
+
+.bco-btn--secondary:hover {
+	filter: brightness(0.97);
+}
+
+.bco-btn--link {
+	background: transparent;
+	color: var(--bco-text);
+	text-decoration: underline;
+	padding: 10px 8px;
+}
+
+.bco-btn:focus-visible,
+.bco-reopen:focus-visible {
+	outline: 3px solid var(--bco-primary);
+	outline-offset: 2px;
+}
+
+/* Onay verilmişse banner hiç görünmez (head'deki inline script sınıfı ekler) */
+.bco-consent-ok .bco-banner {
+	display: none !important;
+}
+
+/* Sabit tercih butonu */
+.bco-reopen {
+	position: fixed;
+	z-index: 2147482000;
+	display: none;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 14px;
+	border-radius: 999px;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	background: var(--bco-bg);
+	color: var(--bco-text);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+	cursor: pointer;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.bco-consent-ok .bco-reopen {
+	display: inline-flex;
+}
+
+.bco-reopen--bottom-left {
+	bottom: 16px;
+	left: 16px;
+}
+
+.bco-reopen--bottom-right {
+	bottom: 16px;
+	right: 16px;
+}
+
+.bco-reopen--top-left {
+	top: 16px;
+	left: 16px;
+}
+
+.bco-reopen--top-right {
+	top: 16px;
+	right: 16px;
+}
+
+/* Tercih paneli */
+.bco-panel {
+	position: fixed;
+	inset: 0;
+	z-index: 2147483600;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+
+.bco-panel[hidden] {
+	display: none;
+}
+
+.bco-panel__overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.55);
+}
+
+.bco-panel__dialog {
+	position: relative;
+	background: var(--bco-bg);
+	color: var(--bco-text);
+	border-radius: var(--bco-radius);
+	max-width: 560px;
+	width: 100%;
+	max-height: calc(100vh - 32px);
+	overflow: auto;
+	padding: 24px;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.bco-panel__title {
+	margin: 0 0 8px;
+	font-size: 1.25em;
+	color: var(--bco-text);
+}
+
+.bco-panel__desc {
+	margin: 0 0 16px;
+	font-size: 0.95em;
+}
+
+.bco-cats {
+	list-style: none;
+	margin: 0 0 20px;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.bco-cat {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	padding: 12px;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: 8px;
+}
+
+.bco-cat__switch {
+	position: relative;
+	flex: 0 0 auto;
+	width: 44px;
+	height: 24px;
+	margin-top: 2px;
+}
+
+.bco-cat__switch input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+	z-index: 1;
+}
+
+.bco-cat__track {
+	display: block;
+	width: 44px;
+	height: 24px;
+	border-radius: 999px;
+	background: #cbd5e1;
+	transition: background 0.15s ease;
+	pointer-events: none;
+}
+
+.bco-cat__track::after {
+	content: "";
+	display: block;
+	width: 18px;
+	height: 18px;
+	margin: 3px;
+	border-radius: 50%;
+	background: #ffffff;
+	transition: transform 0.15s ease;
+}
+
+.bco-cat__switch input:checked + .bco-cat__track {
+	background: var(--bco-primary);
+}
+
+.bco-cat__switch input:checked + .bco-cat__track::after {
+	transform: translateX(20px);
+}
+
+.bco-cat__switch input:focus-visible + .bco-cat__track {
+	outline: 3px solid var(--bco-primary);
+	outline-offset: 2px;
+}
+
+.bco-cat__switch input:disabled {
+	cursor: not-allowed;
+}
+
+.bco-cat__switch input:disabled + .bco-cat__track {
+	opacity: 0.6;
+}
+
+.bco-cat__text {
+	flex: 1 1 auto;
+}
+
+.bco-cat__name {
+	display: block;
+	margin: 0 0 2px;
+	font-weight: 700;
+	font-size: 0.98em;
+	cursor: pointer;
+}
+
+.bco-cat__desc {
+	display: block;
+	margin: 0;
+	font-size: 0.88em;
+	opacity: 0.9;
+}
+
+.bco-panel__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+}
+
+.bco-shortcode-btn {
+	margin: 8px 0;
+}
+
+html.bco-panel-open {
+	overflow: hidden;
+}
+
+/* Mobil */
+@media (max-width: 600px) {
+	.bco-banner__actions {
+		width: 100%;
+	}
+
+	.bco-banner__actions .bco-btn {
+		flex: 1 1 100%;
+	}
+
+	.bco-panel {
+		padding: 0;
+		align-items: flex-end;
+	}
+
+	.bco-panel__dialog {
+		max-height: 92vh;
+		border-radius: var(--bco-radius) var(--bco-radius) 0 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bco-root *,
+	.bco-root *::before,
+	.bco-root *::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}
