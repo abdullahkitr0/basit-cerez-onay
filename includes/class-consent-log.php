@@ -2,10 +2,10 @@
 /**
  * Onay kayıtları: tablo yönetimi, kayıt ekleme, sorgulama ve temizlik.
  *
- * @package BasitCerezOnay
+ * @package AbdullahkiBasitCerezOnay
  */
 
-namespace BasitCerezOnay;
+namespace AbdullahkiBasitCerezOnay;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ class Consent_Log {
 	 *
 	 * @var string
 	 */
-	const TABLE = 'bco_consent_log';
+	const TABLE = 'abdkco_consent_log';
 
 	/**
 	 * Ayarlar bileşeni.

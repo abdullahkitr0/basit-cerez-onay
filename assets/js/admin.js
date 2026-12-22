@@ -1,5 +1,5 @@
 /**
- * Basit Çerez Onay – yönetim paneli betiği.
+ * Abdullahki Basit Çerez Onay – yönetim paneli betiği.
  * Yalnızca WordPress renk seçicisini başlatır.
  */
 /* global jQuery */
@@ -8,7 +8,7 @@
 
 	$(function () {
 		if ($.fn.wpColorPicker) {
-			$('.bco-color-field').wpColorPicker();
+			$('.abdkco-color-field').wpColorPicker();
 		}
 	});
 })(jQuery);

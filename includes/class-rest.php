@@ -2,15 +2,15 @@
 /**
  * Front-end onay kayıtları için REST API uç noktası.
  *
- * @package BasitCerezOnay
+ * @package AbdullahkiBasitCerezOnay
  */
 
-namespace BasitCerezOnay;
+namespace AbdullahkiBasitCerezOnay;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * POST /wp-json/bco/v1/consent
+ * POST /wp-json/abdkco/v1/consent
  */
 class Rest {
 
@@ -60,7 +60,7 @@ class Rest {
 	 */
 	public function register_routes() {
 		register_rest_route(
-			'bco/v1',
+			'abdkco/v1',
 			'/consent',
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
@@ -82,16 +82,16 @@ class Rest {
 
 		if ( '' === $nonce || ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
 			return new \WP_Error(
-				'bco_invalid_nonce',
-				__( 'Güvenlik doğrulaması başarısız oldu. Sayfayı yenileyip tekrar deneyin.', 'basit-cerez-onay' ),
+				'abdkco_invalid_nonce',
+				__( 'Güvenlik doğrulaması başarısız oldu. Sayfayı yenileyip tekrar deneyin.', 'abdullahki-basit-cerez-onay' ),
 				array( 'status' => 403 )
 			);
 		}
 
 		if ( $this->is_rate_limited() ) {
 			return new \WP_Error(
-				'bco_rate_limited',
-				__( 'Çok fazla istek gönderildi. Lütfen biraz sonra tekrar deneyin.', 'basit-cerez-onay' ),
+				'abdkco_rate_limited',
+				__( 'Çok fazla istek gönderildi. Lütfen biraz sonra tekrar deneyin.', 'abdullahki-basit-cerez-onay' ),
 				array( 'status' => 429 )
 			);
 		}
@@ -152,7 +152,7 @@ class Rest {
 	 */
 	private function is_rate_limited() {
 		$ip   = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$key  = 'bco_rl_' . substr( hash_hmac( 'sha256', $ip, wp_salt( 'auth' ) ), 0, 32 );
+		$key  = 'abdkco_rl_' . substr( hash_hmac( 'sha256', $ip, wp_salt( 'auth' ) ), 0, 32 );
 		$hits = (int) get_transient( $key );
 
 		if ( $hits >= self::RATE_LIMIT ) {

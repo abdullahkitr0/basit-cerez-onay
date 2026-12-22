@@ -1,17 +1,17 @@
 /**
- * Basit Çerez Onay – yönetim paneli stilleri.
+ * Abdullahki Basit Çerez Onay – yönetim paneli stilleri.
  */
 
-.bco-admin .nav-tab-wrapper {
+.abdkco-admin .nav-tab-wrapper {
 	margin-bottom: 16px;
 }
 
-.bco-admin__disclaimer {
+.abdkco-admin__disclaimer {
 	border-left-color: #dba617;
 	max-width: 1000px;
 }
 
-.bco-admin__card {
+.abdkco-admin__card {
 	background: #fff;
 	border: 1px solid #dcdcde;
 	border-radius: 4px;
@@ -20,31 +20,31 @@
 	margin-bottom: 16px;
 }
 
-.bco-admin__card .form-table th {
+.abdkco-admin__card .form-table th {
 	width: 240px;
 }
 
-.bco-admin__help p {
+.abdkco-admin__help p {
 	margin: 8px 0;
 }
 
-.bco-admin .bco-field-desc {
+.abdkco-admin .abdkco-field-desc {
 	color: #646970;
 	font-size: 12px;
 	margin: 6px 0 0;
 }
 
-.bco-admin textarea.large-text.code {
+.abdkco-admin textarea.large-text.code {
 	font-family: Consolas, Monaco, monospace;
 	font-size: 12px;
 	line-height: 1.5;
 }
 
-.bco-admin .bco-color-field {
+.abdkco-admin .abdkco-color-field {
 	max-width: 120px;
 }
 
-.bco-log-actions {
+.abdkco-log-actions {
 	display: flex;
 	gap: 12px;
 	align-items: flex-end;
@@ -52,7 +52,7 @@
 	margin: 16px 0;
 }
 
-.bco-log-actions form {
+.abdkco-log-actions form {
 	display: flex;
 	gap: 8px;
 	align-items: flex-end;
@@ -60,7 +60,7 @@
 	margin: 0;
 }
 
-.bco-badge {
+.abdkco-badge {
 	display: inline-block;
 	padding: 2px 8px;
 	border-radius: 999px;
@@ -70,7 +70,7 @@
 	white-space: nowrap;
 }
 
-.bco-badge--granted {
+.abdkco-badge--granted {
 	background: #d1fae5;
 	color: #065f46;
 }

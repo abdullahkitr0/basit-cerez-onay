@@ -1,22 +1,22 @@
 /**
- * Basit Çerez Onay – ön yüz betiği.
+ * Abdullahki Basit Çerez Onay – ön yüz betiği.
  * jQuery bağımlılığı yoktur; tüm mantık vanilla JS ile yazılmıştır.
  */
 (function () {
 	'use strict';
 
-	var config = window.bcoData || {};
-	var root = document.getElementById('bco-root');
+	var config = window.abdkcoData || {};
+	var root = document.getElementById('abdkco-root');
 
 	if (!root || !config.cookieName) {
 		return;
 	}
 
-	var banner = document.getElementById('bco-banner');
-	var panel = document.getElementById('bco-panel');
-	var statusEl = root.querySelector('.bco-status');
+	var banner = document.getElementById('abdkco-banner');
+	var panel = document.getElementById('abdkco-panel');
+	var statusEl = root.querySelector('.abdkco-status');
 	var COOKIE_NAME = config.cookieName;
-	var STORAGE_KEY = config.storageKey || 'bco_consent_backup';
+	var STORAGE_KEY = config.storageKey || 'abdkco_consent_backup';
 	var POLICY_VERSION = String(config.policyVersion || '1');
 	var OPTIONAL = ['functional', 'analytics', 'marketing'];
 	var current = null;
@@ -158,16 +158,16 @@
 		Array.prototype.forEach.call(nodes, function (node) {
 			var category = node.getAttribute('data-cerez-kategori');
 
-			if (!cats[category] || node.getAttribute('data-bco-executed') === '1') {
+			if (!cats[category] || node.getAttribute('data-abdkco-executed') === '1') {
 				return;
 			}
 
-			node.setAttribute('data-bco-executed', '1');
+			node.setAttribute('data-abdkco-executed', '1');
 
 			var script = document.createElement('script');
 
 			Array.prototype.forEach.call(node.attributes, function (attr) {
-				if (attr.name === 'type' || attr.name === 'data-cerez-kategori' || attr.name === 'data-bco-executed') {
+				if (attr.name === 'type' || attr.name === 'data-cerez-kategori' || attr.name === 'data-abdkco-executed') {
 					return;
 				}
 				script.setAttribute(attr.name, attr.value);
@@ -200,10 +200,10 @@
 		current = consent;
 		executeBlockedScripts(consent.cats);
 		updateConsentMode(consent.cats);
-		document.documentElement.classList.add('bco-consent-ok');
+		document.documentElement.classList.add('abdkco-consent-ok');
 
 		try {
-			document.dispatchEvent(new CustomEvent('bco:consent', { detail: consent.cats }));
+			document.dispatchEvent(new CustomEvent('abdkco:consent', { detail: consent.cats }));
 		} catch (e) {
 			// Eski tarayıcılarda CustomEvent yoksa sessizce geç.
 		}
@@ -276,8 +276,8 @@
 			return;
 		}
 
-		Array.prototype.forEach.call(panel.querySelectorAll('input[data-bco-cat]'), function (input) {
-			var key = input.getAttribute('data-bco-cat');
+		Array.prototype.forEach.call(panel.querySelectorAll('input[data-abdkco-cat]'), function (input) {
+			var key = input.getAttribute('data-abdkco-cat');
 
 			if (key === 'necessary') {
 				input.checked = true;
@@ -296,8 +296,8 @@
 		});
 
 		if (panel) {
-			Array.prototype.forEach.call(panel.querySelectorAll('input[data-bco-cat]'), function (input) {
-				var key = input.getAttribute('data-bco-cat');
+			Array.prototype.forEach.call(panel.querySelectorAll('input[data-abdkco-cat]'), function (input) {
+				var key = input.getAttribute('data-abdkco-cat');
 				if (key !== 'necessary') {
 					cats[key] = !!input.checked;
 				}
@@ -322,9 +322,9 @@
 		lastFocus = document.activeElement;
 		setToggles(current ? current.cats : { necessary: true });
 		panel.hidden = false;
-		document.documentElement.classList.add('bco-panel-open');
+		document.documentElement.classList.add('abdkco-panel-open');
 
-		var heading = panel.querySelector('.bco-panel__title');
+		var heading = panel.querySelector('.abdkco-panel__title');
 		if (heading) {
 			heading.focus();
 		}
@@ -336,7 +336,7 @@
 		}
 
 		panel.hidden = true;
-		document.documentElement.classList.remove('bco-panel-open');
+		document.documentElement.classList.remove('abdkco-panel-open');
 
 		if (lastFocus && typeof lastFocus.focus === 'function') {
 			lastFocus.focus();
@@ -387,7 +387,7 @@
 		deleteCookie(COOKIE_NAME);
 		clearStorage();
 		deleteKnownCookies(OPTIONAL.slice());
-		document.documentElement.classList.remove('bco-consent-ok');
+		document.documentElement.classList.remove('abdkco-consent-ok');
 
 		if (previous) {
 			logConsent(previous, 'geri_cekme');
@@ -410,13 +410,13 @@
 
 	document.addEventListener('click', function (event) {
 		var target = event.target;
-		var trigger = target && target.closest ? target.closest('[data-bco-action]') : null;
+		var trigger = target && target.closest ? target.closest('[data-abdkco-action]') : null;
 
 		if (!trigger) {
 			return;
 		}
 
-		var action = trigger.getAttribute('data-bco-action');
+		var action = trigger.getAttribute('data-abdkco-action');
 
 		switch (action) {
 			case 'accept':
@@ -492,7 +492,7 @@
 			applyConsent(stored);
 		} else {
 			current = null;
-			document.documentElement.classList.remove('bco-consent-ok');
+			document.documentElement.classList.remove('abdkco-consent-ok');
 		}
 	}
 

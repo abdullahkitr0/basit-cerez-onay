@@ -2,10 +2,10 @@
 /**
  * Onay kayıtlarını yönetim panelinde listeleyen tablo.
  *
- * @package BasitCerezOnay
+ * @package AbdullahkiBasitCerezOnay
  */
 
-namespace BasitCerezOnay;
+namespace AbdullahkiBasitCerezOnay;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -35,8 +35,8 @@ class Consent_List_Table extends \WP_List_Table {
 
 		parent::__construct(
 			array(
-				'singular' => 'bco_consent',
-				'plural'   => 'bco_consents',
+				'singular' => 'abdkco_consent',
+				'plural'   => 'abdkco_consents',
 				'ajax'     => false,
 			)
 		);
@@ -49,13 +49,13 @@ class Consent_List_Table extends \WP_List_Table {
 	 */
 	public function get_columns() {
 		return array(
-			'created_at'     => __( 'Tarih (UTC)', 'basit-cerez-onay' ),
-			'action'         => __( 'Eylem', 'basit-cerez-onay' ),
-			'categories'     => __( 'Kategoriler', 'basit-cerez-onay' ),
-			'policy_version' => __( 'Politika Sürümü', 'basit-cerez-onay' ),
-			'consent_id'     => __( 'Onay Kimliği', 'basit-cerez-onay' ),
-			'ip_hash'        => __( 'IP Hash', 'basit-cerez-onay' ),
-			'user_agent'     => __( 'Tarayıcı', 'basit-cerez-onay' ),
+			'created_at'     => __( 'Tarih (UTC)', 'abdullahki-basit-cerez-onay' ),
+			'action'         => __( 'Eylem', 'abdullahki-basit-cerez-onay' ),
+			'categories'     => __( 'Kategoriler', 'abdullahki-basit-cerez-onay' ),
+			'policy_version' => __( 'Politika Sürümü', 'abdullahki-basit-cerez-onay' ),
+			'consent_id'     => __( 'Onay Kimliği', 'abdullahki-basit-cerez-onay' ),
+			'ip_hash'        => __( 'IP Hash', 'abdullahki-basit-cerez-onay' ),
+			'user_agent'     => __( 'Tarayıcı', 'abdullahki-basit-cerez-onay' ),
 		);
 	}
 
@@ -92,8 +92,8 @@ class Consent_List_Table extends \WP_List_Table {
 
 		$orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'created_at'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Salt okunur liste görünümü.
 		$order   = isset( $_GET['order'] ) && 'asc' === strtolower( sanitize_key( wp_unslash( $_GET['order'] ) ) ) ? 'ASC' : 'DESC'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$from    = isset( $_GET['bco_from'] ) ? sanitize_text_field( wp_unslash( $_GET['bco_from'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$to      = isset( $_GET['bco_to'] ) ? sanitize_text_field( wp_unslash( $_GET['bco_to'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$from    = isset( $_GET['abdkco_from'] ) ? sanitize_text_field( wp_unslash( $_GET['abdkco_from'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$to      = isset( $_GET['abdkco_to'] ) ? sanitize_text_field( wp_unslash( $_GET['abdkco_to'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		$total = $this->log->count_rows( $from, $to );
 
@@ -125,7 +125,7 @@ class Consent_List_Table extends \WP_List_Table {
 	 * @return void
 	 */
 	public function no_items() {
-		esc_html_e( 'Henüz onay kaydı yok.', 'basit-cerez-onay' );
+		esc_html_e( 'Henüz onay kaydı yok.', 'abdullahki-basit-cerez-onay' );
 	}
 
 	/**
@@ -146,15 +146,15 @@ class Consent_List_Table extends \WP_List_Table {
 	 */
 	public function column_action( $item ) {
 		$labels = array(
-			'kabul_tumu' => __( 'Tümünü kabul', 'basit-cerez-onay' ),
-			'red_tumu'   => __( 'Tümünü reddet', 'basit-cerez-onay' ),
-			'ozel'       => __( 'Özel seçim', 'basit-cerez-onay' ),
-			'geri_cekme' => __( 'Geri çekme', 'basit-cerez-onay' ),
+			'kabul_tumu' => __( 'Tümünü kabul', 'abdullahki-basit-cerez-onay' ),
+			'red_tumu'   => __( 'Tümünü reddet', 'abdullahki-basit-cerez-onay' ),
+			'ozel'       => __( 'Özel seçim', 'abdullahki-basit-cerez-onay' ),
+			'geri_cekme' => __( 'Geri çekme', 'abdullahki-basit-cerez-onay' ),
 		);
 
 		$label = isset( $labels[ $item->action ] ) ? $labels[ $item->action ] : $item->action;
 
-		return '<span class="bco-badge">' . esc_html( $label ) . '</span>';
+		return '<span class="abdkco-badge">' . esc_html( $label ) . '</span>';
 	}
 
 	/**
@@ -171,17 +171,17 @@ class Consent_List_Table extends \WP_List_Table {
 		}
 
 		$names = array(
-			'necessary'  => __( 'Zorunlu', 'basit-cerez-onay' ),
-			'functional' => __( 'Fonksiyonel', 'basit-cerez-onay' ),
-			'analytics'  => __( 'Analitik', 'basit-cerez-onay' ),
-			'marketing'  => __( 'Pazarlama', 'basit-cerez-onay' ),
+			'necessary'  => __( 'Zorunlu', 'abdullahki-basit-cerez-onay' ),
+			'functional' => __( 'Fonksiyonel', 'abdullahki-basit-cerez-onay' ),
+			'analytics'  => __( 'Analitik', 'abdullahki-basit-cerez-onay' ),
+			'marketing'  => __( 'Pazarlama', 'abdullahki-basit-cerez-onay' ),
 		);
 
 		$output = array();
 
 		foreach ( $names as $key => $label ) {
 			if ( ! empty( $categories[ $key ] ) ) {
-				$output[] = '<span class="bco-badge bco-badge--granted">' . esc_html( $label ) . '</span>';
+				$output[] = '<span class="abdkco-badge abdkco-badge--granted">' . esc_html( $label ) . '</span>';
 			}
 		}
 

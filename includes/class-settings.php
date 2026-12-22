@@ -2,10 +2,10 @@
 /**
  * Ayar yönetimi: varsayılanlar, Settings API kaydı ve sanitizasyon.
  *
- * @package BasitCerezOnay
+ * @package AbdullahkiBasitCerezOnay
  */
 
-namespace BasitCerezOnay;
+namespace AbdullahkiBasitCerezOnay;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ class Settings {
 	 *
 	 * @var string
 	 */
-	const OPTION = 'bco_settings';
+	const OPTION = 'abdkco_settings';
 
 	/**
 	 * Ayarların istek içi önbelleği.
@@ -40,32 +40,32 @@ class Settings {
 			'bar_position'             => 'bottom',
 			'policy_version'           => '1.0',
 			'policy_page_id'           => 0,
-			'policy_link_text'         => __( 'Çerez Politikası', 'basit-cerez-onay' ),
+			'policy_link_text'         => __( 'Çerez Politikası', 'abdullahki-basit-cerez-onay' ),
 			'reopen_position'          => 'bottom-left',
 			'consent_mode'             => 1,
 			'localstorage_backup'      => 0,
 			'delete_data_on_uninstall' => 0,
 
 			// Metinler.
-			'banner_title'             => __( 'Çerezleri kullanıyoruz', 'basit-cerez-onay' ),
-			'banner_description'       => __( 'Sitenin çalışması için zorunlu çerezler kullanılır. Diğer çerezlere izin verip vermemeyi siz seçersiniz. Ayrıntılar için çerez politikamızı inceleyebilirsiniz.', 'basit-cerez-onay' ),
-			'btn_accept'               => __( 'Tümünü Kabul Et', 'basit-cerez-onay' ),
-			'btn_reject'               => __( 'Tümünü Reddet', 'basit-cerez-onay' ),
-			'btn_manage'               => __( 'Tercihleri Yönet', 'basit-cerez-onay' ),
-			'btn_save'                 => __( 'Tercihleri Kaydet', 'basit-cerez-onay' ),
-			'btn_close'                => __( 'Kapat', 'basit-cerez-onay' ),
-			'btn_withdraw'             => __( 'Onayı Geri Çek', 'basit-cerez-onay' ),
-			'reopen_text'              => __( 'Çerez Tercihlerini Değiştir', 'basit-cerez-onay' ),
-			'panel_title'              => __( 'Çerez Tercihleri', 'basit-cerez-onay' ),
-			'panel_description'        => __( 'Hangi çerez kategorilerine izin vereceğinizi seçin. Zorunlu çerezler kapatılamaz.', 'basit-cerez-onay' ),
-			'cat_necessary_title'      => __( 'Zorunlu', 'basit-cerez-onay' ),
-			'cat_necessary_desc'       => __( 'Sitenin temel işlevleri ve güvenliği için gereklidir; kapatılamaz.', 'basit-cerez-onay' ),
-			'cat_functional_title'     => __( 'Fonksiyonel', 'basit-cerez-onay' ),
-			'cat_functional_desc'      => __( 'Dil, tema gibi tercihlerinizi hatırlayarak deneyimi iyileştirir.', 'basit-cerez-onay' ),
-			'cat_analytics_title'      => __( 'Analitik', 'basit-cerez-onay' ),
-			'cat_analytics_desc'       => __( 'Ziyaretleri anonim olarak ölçmemize ve siteyi geliştirmemize yardımcı olur.', 'basit-cerez-onay' ),
-			'cat_marketing_title'      => __( 'Pazarlama', 'basit-cerez-onay' ),
-			'cat_marketing_desc'       => __( 'Size daha alakalı içerik ve reklam göstermek için kullanılır.', 'basit-cerez-onay' ),
+			'banner_title'             => __( 'Çerezleri kullanıyoruz', 'abdullahki-basit-cerez-onay' ),
+			'banner_description'       => __( 'Sitenin çalışması için zorunlu çerezler kullanılır. Diğer çerezlere izin verip vermemeyi siz seçersiniz. Ayrıntılar için çerez politikamızı inceleyebilirsiniz.', 'abdullahki-basit-cerez-onay' ),
+			'btn_accept'               => __( 'Tümünü Kabul Et', 'abdullahki-basit-cerez-onay' ),
+			'btn_reject'               => __( 'Tümünü Reddet', 'abdullahki-basit-cerez-onay' ),
+			'btn_manage'               => __( 'Tercihleri Yönet', 'abdullahki-basit-cerez-onay' ),
+			'btn_save'                 => __( 'Tercihleri Kaydet', 'abdullahki-basit-cerez-onay' ),
+			'btn_close'                => __( 'Kapat', 'abdullahki-basit-cerez-onay' ),
+			'btn_withdraw'             => __( 'Onayı Geri Çek', 'abdullahki-basit-cerez-onay' ),
+			'reopen_text'              => __( 'Çerez Tercihlerini Değiştir', 'abdullahki-basit-cerez-onay' ),
+			'panel_title'              => __( 'Çerez Tercihleri', 'abdullahki-basit-cerez-onay' ),
+			'panel_description'        => __( 'Hangi çerez kategorilerine izin vereceğinizi seçin. Zorunlu çerezler kapatılamaz.', 'abdullahki-basit-cerez-onay' ),
+			'cat_necessary_title'      => __( 'Zorunlu', 'abdullahki-basit-cerez-onay' ),
+			'cat_necessary_desc'       => __( 'Sitenin temel işlevleri ve güvenliği için gereklidir; kapatılamaz.', 'abdullahki-basit-cerez-onay' ),
+			'cat_functional_title'     => __( 'Fonksiyonel', 'abdullahki-basit-cerez-onay' ),
+			'cat_functional_desc'      => __( 'Dil, tema gibi tercihlerinizi hatırlayarak deneyimi iyileştirir.', 'abdullahki-basit-cerez-onay' ),
+			'cat_analytics_title'      => __( 'Analitik', 'abdullahki-basit-cerez-onay' ),
+			'cat_analytics_desc'       => __( 'Ziyaretleri anonim olarak ölçmemize ve siteyi geliştirmemize yardımcı olur.', 'abdullahki-basit-cerez-onay' ),
+			'cat_marketing_title'      => __( 'Pazarlama', 'abdullahki-basit-cerez-onay' ),
+			'cat_marketing_desc'       => __( 'Size daha alakalı içerik ve reklam göstermek için kullanılır.', 'abdullahki-basit-cerez-onay' ),
 
 			// Görünüm.
 			'color_bg'                 => '#ffffff',
@@ -84,6 +84,9 @@ class Settings {
 
 			// Kayıtlar.
 			'log_retention_months'     => 12,
+
+			// Script alanlarının imzaları (yalnızca unfiltered_html yetkili kayıtlar imzalanır).
+			'script_signatures'        => array(),
 		);
 	}
 
@@ -125,205 +128,205 @@ class Settings {
 			'banner_type'              => array(
 				'section'     => 'general',
 				'type'        => 'select',
-				'label'       => __( 'Banner tipi', 'basit-cerez-onay' ),
+				'label'       => __( 'Banner tipi', 'abdullahki-basit-cerez-onay' ),
 				'options'     => array(
-					'bar'   => __( 'Bar (kenara yapışık)', 'basit-cerez-onay' ),
-					'modal' => __( 'Ortada modal', 'basit-cerez-onay' ),
+					'bar'   => __( 'Bar (kenara yapışık)', 'abdullahki-basit-cerez-onay' ),
+					'modal' => __( 'Ortada modal', 'abdullahki-basit-cerez-onay' ),
 				),
-				'description' => __( 'Bar tipi ekranın kenarına yapışır; modal tipi ekranın ortasında karartılmış zeminle görünür.', 'basit-cerez-onay' ),
+				'description' => __( 'Bar tipi ekranın kenarına yapışır; modal tipi ekranın ortasında karartılmış zeminle görünür.', 'abdullahki-basit-cerez-onay' ),
 			),
 			'bar_position'             => array(
 				'section'     => 'general',
 				'type'        => 'select',
-				'label'       => __( 'Banner konumu', 'basit-cerez-onay' ),
+				'label'       => __( 'Banner konumu', 'abdullahki-basit-cerez-onay' ),
 				'options'     => array(
-					'bottom' => __( 'Alt', 'basit-cerez-onay' ),
-					'top'    => __( 'Üst', 'basit-cerez-onay' ),
-					'left'   => __( 'Sol', 'basit-cerez-onay' ),
-					'right'  => __( 'Sağ', 'basit-cerez-onay' ),
+					'bottom' => __( 'Alt', 'abdullahki-basit-cerez-onay' ),
+					'top'    => __( 'Üst', 'abdullahki-basit-cerez-onay' ),
+					'left'   => __( 'Sol', 'abdullahki-basit-cerez-onay' ),
+					'right'  => __( 'Sağ', 'abdullahki-basit-cerez-onay' ),
 				),
-				'description' => __( 'Bar tipinde geçerlidir. Modal tipi her zaman ortada açılır.', 'basit-cerez-onay' ),
+				'description' => __( 'Bar tipinde geçerlidir. Modal tipi her zaman ortada açılır.', 'abdullahki-basit-cerez-onay' ),
 			),
 			'policy_version'           => array(
 				'section'     => 'general',
 				'type'        => 'text',
-				'label'       => __( 'Politika sürümü', 'basit-cerez-onay' ),
-				'description' => __( 'Bu değeri değiştirdiğinizde tüm ziyaretçilerden yeniden onay istenir. Örn: 1.0, 2.0.', 'basit-cerez-onay' ),
+				'label'       => __( 'Politika sürümü', 'abdullahki-basit-cerez-onay' ),
+				'description' => __( 'Bu değeri değiştirdiğinizde tüm ziyaretçilerden yeniden onay istenir. Örn: 1.0, 2.0.', 'abdullahki-basit-cerez-onay' ),
 			),
 			'policy_page_id'           => array(
 				'section'     => 'general',
 				'type'        => 'pages',
-				'label'       => __( 'Çerez / gizlilik politikası sayfası', 'basit-cerez-onay' ),
-				'description' => __( 'Banner açıklamasının sonuna bu sayfaya bağlantı eklenir.', 'basit-cerez-onay' ),
+				'label'       => __( 'Çerez / gizlilik politikası sayfası', 'abdullahki-basit-cerez-onay' ),
+				'description' => __( 'Banner açıklamasının sonuna bu sayfaya bağlantı eklenir.', 'abdullahki-basit-cerez-onay' ),
 			),
 			'policy_link_text'         => array(
 				'section' => 'general',
 				'type'    => 'text',
-				'label'   => __( 'Politika bağlantı metni', 'basit-cerez-onay' ),
+				'label'   => __( 'Politika bağlantı metni', 'abdullahki-basit-cerez-onay' ),
 			),
 			'reopen_position'          => array(
 				'section'     => 'general',
 				'type'        => 'select',
-				'label'       => __( 'Sabit tercih butonu konumu', 'basit-cerez-onay' ),
+				'label'       => __( 'Sabit tercih butonu konumu', 'abdullahki-basit-cerez-onay' ),
 				'options'     => array(
-					'bottom-left'  => __( 'Sol alt', 'basit-cerez-onay' ),
-					'bottom-right' => __( 'Sağ alt', 'basit-cerez-onay' ),
-					'top-left'     => __( 'Sol üst', 'basit-cerez-onay' ),
-					'top-right'    => __( 'Sağ üst', 'basit-cerez-onay' ),
-					'hidden'       => __( 'Gizli', 'basit-cerez-onay' ),
+					'bottom-left'  => __( 'Sol alt', 'abdullahki-basit-cerez-onay' ),
+					'bottom-right' => __( 'Sağ alt', 'abdullahki-basit-cerez-onay' ),
+					'top-left'     => __( 'Sol üst', 'abdullahki-basit-cerez-onay' ),
+					'top-right'    => __( 'Sağ üst', 'abdullahki-basit-cerez-onay' ),
+					'hidden'       => __( 'Gizli', 'abdullahki-basit-cerez-onay' ),
 				),
-				'description' => __( 'Onay verildikten sonra paneli yeniden açan sabit buton. "Gizli" seçilirse yalnızca shortcode kullanılabilir.', 'basit-cerez-onay' ),
+				'description' => __( 'Onay verildikten sonra paneli yeniden açan sabit buton. "Gizli" seçilirse yalnızca shortcode kullanılabilir.', 'abdullahki-basit-cerez-onay' ),
 			),
 			'consent_mode'             => array(
 				'section'          => 'general',
 				'type'             => 'checkbox',
-				'label'            => __( 'Google Consent Mode v2', 'basit-cerez-onay' ),
-				'checkbox_label'   => __( 'gtag için varsayılan "denied" sinyallerini bas ve onaya göre güncelle.', 'basit-cerez-onay' ),
-				'description'      => __( 'ad_storage, ad_user_data, ad_personalization ve analytics_storage sinyalleri yönetilir.', 'basit-cerez-onay' ),
+				'label'            => __( 'Google Consent Mode v2', 'abdullahki-basit-cerez-onay' ),
+				'checkbox_label'   => __( 'gtag için varsayılan "denied" sinyallerini bas ve onaya göre güncelle.', 'abdullahki-basit-cerez-onay' ),
+				'description'      => __( 'ad_storage, ad_user_data, ad_personalization ve analytics_storage sinyalleri yönetilir.', 'abdullahki-basit-cerez-onay' ),
 			),
 			'localstorage_backup'      => array(
 				'section'        => 'general',
 				'type'           => 'checkbox',
-				'label'          => __( 'localStorage yedeği', 'basit-cerez-onay' ),
-				'checkbox_label' => __( 'Çerez engellendiğinde tercihi localStorage üzerinden geri yükle.', 'basit-cerez-onay' ),
+				'label'          => __( 'localStorage yedeği', 'abdullahki-basit-cerez-onay' ),
+				'checkbox_label' => __( 'Çerez engellendiğinde tercihi localStorage üzerinden geri yükle.', 'abdullahki-basit-cerez-onay' ),
 			),
 			'delete_data_on_uninstall' => array(
 				'section'        => 'general',
 				'type'           => 'checkbox',
-				'label'          => __( 'Kaldırırken verileri sil', 'basit-cerez-onay' ),
-				'checkbox_label' => __( 'Eklenti kaldırıldığında ayarları ve onay kayıtları tablosunu sil.', 'basit-cerez-onay' ),
-				'description'    => __( 'Kapalıysa eklenti kaldırıldığında veriler korunur.', 'basit-cerez-onay' ),
+				'label'          => __( 'Kaldırırken verileri sil', 'abdullahki-basit-cerez-onay' ),
+				'checkbox_label' => __( 'Eklenti kaldırıldığında ayarları ve onay kayıtları tablosunu sil.', 'abdullahki-basit-cerez-onay' ),
+				'description'    => __( 'Kapalıysa eklenti kaldırıldığında veriler korunur.', 'abdullahki-basit-cerez-onay' ),
 			),
 
 			// Metinler.
 			'banner_title'             => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Banner başlığı', 'basit-cerez-onay' ),
+				'label'   => __( 'Banner başlığı', 'abdullahki-basit-cerez-onay' ),
 			),
 			'banner_description'       => array(
 				'section' => 'texts',
 				'type'    => 'textarea',
 				'rows'    => 4,
-				'label'   => __( 'Banner açıklaması', 'basit-cerez-onay' ),
+				'label'   => __( 'Banner açıklaması', 'abdullahki-basit-cerez-onay' ),
 			),
 			'btn_accept'               => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( '"Tümünü kabul et" butonu', 'basit-cerez-onay' ),
+				'label'   => __( '"Tümünü kabul et" butonu', 'abdullahki-basit-cerez-onay' ),
 			),
 			'btn_reject'               => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( '"Tümünü reddet" butonu', 'basit-cerez-onay' ),
+				'label'   => __( '"Tümünü reddet" butonu', 'abdullahki-basit-cerez-onay' ),
 			),
 			'btn_manage'               => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( '"Tercihleri yönet" butonu', 'basit-cerez-onay' ),
+				'label'   => __( '"Tercihleri yönet" butonu', 'abdullahki-basit-cerez-onay' ),
 			),
 			'btn_save'                 => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Panel kaydet butonu', 'basit-cerez-onay' ),
+				'label'   => __( 'Panel kaydet butonu', 'abdullahki-basit-cerez-onay' ),
 			),
 			'btn_close'                => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Panel kapat butonu', 'basit-cerez-onay' ),
+				'label'   => __( 'Panel kapat butonu', 'abdullahki-basit-cerez-onay' ),
 			),
 			'btn_withdraw'             => array(
 				'section'     => 'texts',
 				'type'        => 'text',
-				'label'       => __( 'Onayı geri çek butonu', 'basit-cerez-onay' ),
-				'description' => __( 'Tercihleri sıfırlar, ilgili çerezleri siler ve banner\'ı tekrar gösterir.', 'basit-cerez-onay' ),
+				'label'       => __( 'Onayı geri çek butonu', 'abdullahki-basit-cerez-onay' ),
+				'description' => __( 'Tercihleri sıfırlar, ilgili çerezleri siler ve banner\'ı tekrar gösterir.', 'abdullahki-basit-cerez-onay' ),
 			),
 			'reopen_text'              => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Sabit buton metni', 'basit-cerez-onay' ),
+				'label'   => __( 'Sabit buton metni', 'abdullahki-basit-cerez-onay' ),
 			),
 			'panel_title'              => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Panel başlığı', 'basit-cerez-onay' ),
+				'label'   => __( 'Panel başlığı', 'abdullahki-basit-cerez-onay' ),
 			),
 			'panel_description'        => array(
 				'section' => 'texts',
 				'type'    => 'textarea',
 				'rows'    => 3,
-				'label'   => __( 'Panel açıklaması', 'basit-cerez-onay' ),
+				'label'   => __( 'Panel açıklaması', 'abdullahki-basit-cerez-onay' ),
 			),
 			'cat_necessary_title'      => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Zorunlu kategori başlığı', 'basit-cerez-onay' ),
+				'label'   => __( 'Zorunlu kategori başlığı', 'abdullahki-basit-cerez-onay' ),
 			),
 			'cat_necessary_desc'       => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Zorunlu kategori açıklaması', 'basit-cerez-onay' ),
+				'label'   => __( 'Zorunlu kategori açıklaması', 'abdullahki-basit-cerez-onay' ),
 			),
 			'cat_functional_title'     => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Fonksiyonel kategori başlığı', 'basit-cerez-onay' ),
+				'label'   => __( 'Fonksiyonel kategori başlığı', 'abdullahki-basit-cerez-onay' ),
 			),
 			'cat_functional_desc'      => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Fonksiyonel kategori açıklaması', 'basit-cerez-onay' ),
+				'label'   => __( 'Fonksiyonel kategori açıklaması', 'abdullahki-basit-cerez-onay' ),
 			),
 			'cat_analytics_title'      => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Analitik kategori başlığı', 'basit-cerez-onay' ),
+				'label'   => __( 'Analitik kategori başlığı', 'abdullahki-basit-cerez-onay' ),
 			),
 			'cat_analytics_desc'       => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Analitik kategori açıklaması', 'basit-cerez-onay' ),
+				'label'   => __( 'Analitik kategori açıklaması', 'abdullahki-basit-cerez-onay' ),
 			),
 			'cat_marketing_title'      => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Pazarlama kategori başlığı', 'basit-cerez-onay' ),
+				'label'   => __( 'Pazarlama kategori başlığı', 'abdullahki-basit-cerez-onay' ),
 			),
 			'cat_marketing_desc'       => array(
 				'section' => 'texts',
 				'type'    => 'text',
-				'label'   => __( 'Pazarlama kategori açıklaması', 'basit-cerez-onay' ),
+				'label'   => __( 'Pazarlama kategori açıklaması', 'abdullahki-basit-cerez-onay' ),
 			),
 
 			// Görünüm.
 			'color_bg'                 => array(
 				'section' => 'appearance',
 				'type'    => 'color',
-				'label'   => __( 'Arka plan rengi', 'basit-cerez-onay' ),
+				'label'   => __( 'Arka plan rengi', 'abdullahki-basit-cerez-onay' ),
 			),
 			'color_text'               => array(
 				'section'     => 'appearance',
 				'type'        => 'color',
-				'label'       => __( 'Metin rengi', 'basit-cerez-onay' ),
-				'description' => __( 'Okunabilirlik için arka planla yeterli kontrast seçin (WCAG AA önerilir).', 'basit-cerez-onay' ),
+				'label'       => __( 'Metin rengi', 'abdullahki-basit-cerez-onay' ),
+				'description' => __( 'Okunabilirlik için arka planla yeterli kontrast seçin (WCAG AA önerilir).', 'abdullahki-basit-cerez-onay' ),
 			),
 			'color_primary'            => array(
 				'section' => 'appearance',
 				'type'    => 'color',
-				'label'   => __( 'Birincil buton rengi', 'basit-cerez-onay' ),
+				'label'   => __( 'Birincil buton rengi', 'abdullahki-basit-cerez-onay' ),
 			),
 			'color_secondary'          => array(
 				'section' => 'appearance',
 				'type'    => 'color',
-				'label'   => __( 'İkincil buton rengi', 'basit-cerez-onay' ),
+				'label'   => __( 'İkincil buton rengi', 'abdullahki-basit-cerez-onay' ),
 			),
 			'radius'                   => array(
 				'section'     => 'appearance',
 				'type'        => 'number',
 				'min'         => 0,
 				'max'         => 40,
-				'label'       => __( 'Köşe yuvarlaklığı (px)', 'basit-cerez-onay' ),
-				'description' => __( '0 ile 40 arasında bir değer girin.', 'basit-cerez-onay' ),
+				'label'       => __( 'Köşe yuvarlaklığı (px)', 'abdullahki-basit-cerez-onay' ),
+				'description' => __( '0 ile 40 arasında bir değer girin.', 'abdullahki-basit-cerez-onay' ),
 			),
 
 			// Scriptler.
@@ -331,37 +334,37 @@ class Settings {
 				'section' => 'scripts',
 				'type'    => 'textarea',
 				'rows'    => 5,
-				'label'   => __( 'Fonksiyonel – head', 'basit-cerez-onay' ),
+				'label'   => __( 'Fonksiyonel – head', 'abdullahki-basit-cerez-onay' ),
 			),
 			'script_functional_body'   => array(
 				'section' => 'scripts',
 				'type'    => 'textarea',
 				'rows'    => 5,
-				'label'   => __( 'Fonksiyonel – body', 'basit-cerez-onay' ),
+				'label'   => __( 'Fonksiyonel – body', 'abdullahki-basit-cerez-onay' ),
 			),
 			'script_analytics_head'    => array(
 				'section' => 'scripts',
 				'type'    => 'textarea',
 				'rows'    => 5,
-				'label'   => __( 'Analitik – head', 'basit-cerez-onay' ),
+				'label'   => __( 'Analitik – head', 'abdullahki-basit-cerez-onay' ),
 			),
 			'script_analytics_body'    => array(
 				'section' => 'scripts',
 				'type'    => 'textarea',
 				'rows'    => 5,
-				'label'   => __( 'Analitik – body', 'basit-cerez-onay' ),
+				'label'   => __( 'Analitik – body', 'abdullahki-basit-cerez-onay' ),
 			),
 			'script_marketing_head'    => array(
 				'section' => 'scripts',
 				'type'    => 'textarea',
 				'rows'    => 5,
-				'label'   => __( 'Pazarlama – head', 'basit-cerez-onay' ),
+				'label'   => __( 'Pazarlama – head', 'abdullahki-basit-cerez-onay' ),
 			),
 			'script_marketing_body'    => array(
 				'section' => 'scripts',
 				'type'    => 'textarea',
 				'rows'    => 5,
-				'label'   => __( 'Pazarlama – body', 'basit-cerez-onay' ),
+				'label'   => __( 'Pazarlama – body', 'abdullahki-basit-cerez-onay' ),
 			),
 
 			// Kayıtlar.
@@ -370,8 +373,8 @@ class Settings {
 				'type'        => 'number',
 				'min'         => 1,
 				'max'         => 60,
-				'label'       => __( 'Saklama süresi (ay)', 'basit-cerez-onay' ),
-				'description' => __( 'Bu süreden eski onay kayıtları günlük cron göreviyle silinir.', 'basit-cerez-onay' ),
+				'label'       => __( 'Saklama süresi (ay)', 'abdullahki-basit-cerez-onay' ),
+				'description' => __( 'Bu süreden eski onay kayıtları günlük cron göreviyle silinir.', 'abdullahki-basit-cerez-onay' ),
 			),
 		);
 	}
@@ -394,24 +397,24 @@ class Settings {
 		);
 
 		$sections = array(
-			'general'    => 'bco-general',
-			'texts'      => 'bco-texts',
-			'appearance' => 'bco-appearance',
-			'scripts'    => 'bco-scripts',
-			'logs'       => 'bco-logs',
+			'general'    => 'abdkco-general',
+			'texts'      => 'abdkco-texts',
+			'appearance' => 'abdkco-appearance',
+			'scripts'    => 'abdkco-scripts',
+			'logs'       => 'abdkco-logs',
 		);
 
 		foreach ( $sections as $section_id => $page ) {
-			add_settings_section( 'bco_section_' . $section_id, '', '__return_false', $page );
+			add_settings_section( 'abdkco_section_' . $section_id, '', '__return_false', $page );
 		}
 
 		foreach ( self::fields() as $key => $field ) {
 			add_settings_field(
-				'bco_field_' . $key,
+				'abdkco_field_' . $key,
 				$field['label'],
 				array( __CLASS__, 'render_field' ),
 				$sections[ $field['section'] ],
-				'bco_section_' . $field['section'],
+				'abdkco_section_' . $field['section'],
 				array(
 					'key'   => $key,
 					'field' => $field,
@@ -431,16 +434,17 @@ class Settings {
 		$field = $args['field'];
 		$value = self::get( $key );
 		$name  = self::OPTION . '[' . $key . ']';
-		$id    = 'bco-field-' . $key;
+		$id    = 'abdkco-field-' . $key;
 
 		switch ( $field['type'] ) {
 			case 'textarea':
 				printf(
-					'<textarea id="%1$s" name="%2$s" rows="%3$d" class="large-text code">%4$s</textarea>',
+					'<textarea id="%1$s" name="%2$s" rows="%3$d" class="large-text code"%5$s>%4$s</textarea>',
 					esc_attr( $id ),
 					esc_attr( $name ),
 					(int) ( isset( $field['rows'] ) ? $field['rows'] : 5 ),
-					esc_textarea( (string) $value )
+					esc_textarea( (string) $value ),
+					( 0 === strpos( $key, 'script_' ) && ! current_user_can( 'unfiltered_html' ) ) ? ' readonly="readonly"' : ''
 				);
 				break;
 
@@ -470,7 +474,7 @@ class Settings {
 
 			case 'color':
 				printf(
-					'<input type="text" id="%1$s" name="%2$s" value="%3$s" class="bco-color-field" data-default-color="%4$s" />',
+					'<input type="text" id="%1$s" name="%2$s" value="%3$s" class="abdkco-color-field" data-default-color="%4$s" />',
 					esc_attr( $id ),
 					esc_attr( $name ),
 					esc_attr( (string) $value ),
@@ -495,7 +499,7 @@ class Settings {
 						'name'             => esc_attr( $name ),
 						'id'               => esc_attr( $id ),
 						'selected'         => (int) $value,
-						'show_option_none' => esc_html__( '— Seçilmedi —', 'basit-cerez-onay' ),
+						'show_option_none' => esc_html__( '— Seçilmedi —', 'abdullahki-basit-cerez-onay' ),
 						'option_none_value' => 0,
 						'class'            => 'regular-text',
 					)
@@ -513,7 +517,7 @@ class Settings {
 		}
 
 		if ( ! empty( $field['description'] ) ) {
-			printf( '<p class="bco-field-desc">%s</p>', esc_html( $field['description'] ) );
+			printf( '<p class="abdkco-field-desc">%s</p>', esc_html( $field['description'] ) );
 		}
 	}
 
@@ -534,14 +538,28 @@ class Settings {
 		$fields   = self::fields();
 		$output   = $current;
 
+		$signatures = ( isset( $current['script_signatures'] ) && is_array( $current['script_signatures'] ) ) ? $current['script_signatures'] : array();
+
 		foreach ( $fields as $key => $field ) {
 			if ( ! array_key_exists( $key, $input ) ) {
+				continue;
+			}
+
+			// Script alanları yalnızca unfiltered_html yetkisi olan kullanıcılar tarafından değiştirilebilir.
+			if ( 0 === strpos( $key, 'script_' ) ) {
+				if ( current_user_can( 'unfiltered_html' ) ) {
+					$script               = trim( (string) $input[ $key ] );
+					$output[ $key ]       = $script;
+					$signatures[ $key ]   = self::sign_script( $script );
+				}
 				continue;
 			}
 
 			$default = isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
 			$output[ $key ] = self::sanitize_field( $key, $field, $input[ $key ], $default );
 		}
+
+		$output['script_signatures'] = $signatures;
 
 		self::$cache = $output;
 
@@ -589,9 +607,6 @@ class Settings {
 				if ( 'banner_description' === $key || 'panel_description' === $key ) {
 					return wp_kses_post( (string) $raw );
 				}
-				if ( 0 === strpos( $key, 'script_' ) ) {
-					return self::sanitize_scripts( (string) $raw );
-				}
 				return sanitize_textarea_field( (string) $raw );
 
 			default:
@@ -610,87 +625,37 @@ class Settings {
 	}
 
 	/**
-	 * Script alanlarını temizler.
+	 * Script içeriği için HMAC imzası üretir.
 	 *
-	 * unfiltered_html yetkisi olan yöneticilerde script içeriği bozulmadan korunur;
-	 * diğer kullanıcılarda izin verilen etiketler dışındakiler ayıklanır.
-	 *
-	 * @param string $value Ham script bloğu.
+	 * @param string $value Script bloğu.
 	 * @return string
 	 */
-	private static function sanitize_scripts( $value ) {
-		$value = trim( $value );
+	private static function sign_script( $value ) {
+		return hash_hmac( 'sha256', (string) $value, wp_salt( 'auth' ) );
+	}
 
-		if ( '' === $value ) {
-			return '';
+	/**
+	 * Kayıtlı script alanının güvenilir olup olmadığını denetler.
+	 *
+	 * Boş alan güvenlidir. Dolu alan, unfiltered_html yetkili bir kullanıcı tarafından
+	 * kaydedilip imzalandıysa ve içerik sonradan değiştirilmediyse güvenilirdir.
+	 *
+	 * @param string $key Script alanı anahtarı.
+	 * @return bool
+	 */
+	public static function script_is_trusted( $key ) {
+		$value = (string) self::get( $key );
+
+		if ( '' === trim( $value ) ) {
+			return true;
 		}
 
-		if ( current_user_can( 'unfiltered_html' ) ) {
-			return $value;
+		$signatures = self::get( 'script_signatures' );
+
+		if ( ! is_array( $signatures ) || empty( $signatures[ $key ] ) ) {
+			return false;
 		}
 
-		$allowed = array(
-			'script'   => array(
-				'src'            => true,
-				'type'           => true,
-				'async'          => true,
-				'defer'          => true,
-				'id'             => true,
-				'class'          => true,
-				'crossorigin'    => true,
-				'integrity'      => true,
-				'nonce'          => true,
-				'charset'        => true,
-				'referrerpolicy' => true,
-				'nomodule'       => true,
-			),
-			'noscript' => array(),
-			'iframe'   => array(
-				'src'             => true,
-				'width'           => true,
-				'height'          => true,
-				'style'           => true,
-				'title'           => true,
-				'allow'           => true,
-				'allowfullscreen' => true,
-				'loading'         => true,
-				'referrerpolicy'  => true,
-				'frameborder'     => true,
-			),
-			'img'      => array(
-				'src'            => true,
-				'width'          => true,
-				'height'         => true,
-				'style'          => true,
-				'alt'            => true,
-				'loading'        => true,
-				'referrerpolicy' => true,
-			),
-			'link'     => array(
-				'rel'         => true,
-				'href'        => true,
-				'as'          => true,
-				'crossorigin' => true,
-				'type'        => true,
-			),
-			'div'      => array(
-				'style' => true,
-				'class' => true,
-			),
-			'span'     => array(
-				'style' => true,
-				'class' => true,
-			),
-			'p'        => array(),
-			'br'       => array(),
-			'meta'     => array(
-				'name'       => true,
-				'content'    => true,
-				'http-equiv' => true,
-				'charset'    => true,
-			),
-		);
-
-		return wp_kses( $value, $allowed );
+		return hash_equals( (string) $signatures[ $key ], self::sign_script( $value ) );
 	}
 }

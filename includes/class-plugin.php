@@ -2,10 +2,10 @@
 /**
  * Eklenti çekirdeği: bileşenleri oluşturur ve kancaları bağlar.
  *
- * @package BasitCerezOnay
+ * @package AbdullahkiBasitCerezOnay
  */
 
-namespace BasitCerezOnay;
+namespace AbdullahkiBasitCerezOnay;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -86,32 +86,25 @@ final class Plugin {
 			$this->admin->hooks();
 		}
 
-		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'init', array( $this, 'maybe_schedule_cleanup' ) );
-		add_action( 'bco_cleanup_logs', array( $this->consent_log, 'cleanup_old_logs' ) );
+		add_action( 'abdkco_cleanup_logs', array( $this->consent_log, 'cleanup_old_logs' ) );
 		add_action( 'admin_init', array( $this, 'add_privacy_policy_content' ) );
-		add_action( 'admin_init', array( $this, 'maybe_upgrade' ) );
+		add_action( 'init', array( $this, 'maybe_upgrade' ), 5 );
 	}
 
 	/**
-	 * Sürüm değiştiyse veritabanı şemasını günceller.
+	 * Bu site için kurulum yapılmamışsa veya sürüm değiştiyse kurulumu yapar.
+	 *
+	 * Ağ genelinde etkinleştirilen çoklu site kurulumlarında her site, ilk
+	 * istekte kendi tablosunu ve varsayılan ayarlarını tembel olarak oluşturur;
+	 * böylece etkinleştirme sırasında tüm siteler dolaşılmaz.
 	 *
 	 * @return void
 	 */
 	public function maybe_upgrade() {
-		if ( get_option( 'bco_db_version' ) !== BASIT_CEREZ_ONAY_VERSION ) {
-			Consent_Log::create_table();
-			update_option( 'bco_db_version', BASIT_CEREZ_ONAY_VERSION );
+		if ( get_option( 'abdkco_db_version' ) !== ABDKCO_VERSION ) {
+			Activator::setup_site();
 		}
-	}
-
-	/**
-	 * Çeviri dosyalarını yükler.
-	 *
-	 * @return void
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain( 'basit-cerez-onay', false, dirname( BASIT_CEREZ_ONAY_BASENAME ) . '/languages' );
 	}
 
 	/**
@@ -120,8 +113,8 @@ final class Plugin {
 	 * @return void
 	 */
 	public function maybe_schedule_cleanup() {
-		if ( ! wp_next_scheduled( 'bco_cleanup_logs' ) ) {
-			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'bco_cleanup_logs' );
+		if ( ! wp_next_scheduled( 'abdkco_cleanup_logs' ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'abdkco_cleanup_logs' );
 		}
 	}
 
@@ -135,7 +128,7 @@ final class Plugin {
 			return;
 		}
 
-		$content  = '<p>' . __( 'Bu eklenti, çerez tercihlerinizi hatırlamak için tarayıcınızda first-party bir çerez (bco_consent) saklar. Onay verdiğinizde, tercih ettiğiniz kategoriler ve politika sürümü sitenin veritabanına kaydedilir. Kayıtlarda ham IP adresi tutulmaz; IP adresi tuzlanmış SHA-256 hash olarak saklanır ve kayıtlar yöneticinin belirlediği saklama süresi sonunda otomatik olarak silinir.', 'basit-cerez-onay' ) . '</p>';
-		wp_add_privacy_policy_content( 'Basit Çerez Onay', wp_kses_post( $content ) );
+		$content  = '<p>' . __( 'Bu eklenti, çerez tercihlerinizi hatırlamak için tarayıcınızda first-party bir çerez (abdkco_consent) saklar. Onay verdiğinizde, tercih ettiğiniz kategoriler ve politika sürümü sitenin veritabanına kaydedilir. Kayıtlarda ham IP adresi tutulmaz; IP adresi tuzlanmış SHA-256 hash olarak saklanır ve kayıtlar yöneticinin belirlediği saklama süresi sonunda otomatik olarak silinir.', 'abdullahki-basit-cerez-onay' ) . '</p>';
+		wp_add_privacy_policy_content( 'Abdullahki Basit Çerez Onay', wp_kses_post( $content ) );
 	}
 }
